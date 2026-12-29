@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 84" fill="none" stroke="#6e3f45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gravert konvolutt">
+
+  <g stroke-width="1.05">
+    <path d="M12 22h76v48H12Z"/>
+    <path d="M12 22 50 50 88 22"/>
+    <path d="M12 70 38 46M88 70 62 46"/>
+    <circle cx="50" cy="48" r="7"/>
+  </g>
+  <g stroke-width="0.45" opacity="0.8">
+    <path d="M20 30h20M60 30h20"/>
+    <path d="M46 48h8"/>
+  </g>
+
+</svg>

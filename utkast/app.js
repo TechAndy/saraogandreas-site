@@ -1,28 +1,7 @@
 (() => {
   const WEDDING_MS = Date.parse("2027-06-05T10:00:00Z"); // 12:00 Europe/Oslo
-  const STORAGE_KEY = "sara-utkast-opened";
-  const envelope = document.getElementById("envelope");
   const menuBtn = document.getElementById("menu-btn");
   const menu = document.getElementById("menu");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function closeInvite() {
-    try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* ignore */ }
-    envelope.classList.add("is-open");
-    const hide = () => { envelope.hidden = true; };
-    if (reduceMotion) hide();
-    else window.setTimeout(hide, 700);
-  }
-
-  let alreadyOpen = false;
-  try { alreadyOpen = sessionStorage.getItem(STORAGE_KEY) === "1"; } catch { alreadyOpen = false; }
-  if (alreadyOpen) {
-    envelope.hidden = true;
-  }
-
-  document.getElementById("open-invite").addEventListener("click", closeInvite);
-  document.getElementById("skip-invite").addEventListener("click", closeInvite);
-  document.getElementById("wax-seal").addEventListener("click", closeInvite);
 
   function closeMenu() {
     menu.classList.remove("is-open");

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" fill="none" stroke="#6e3f45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gravert linjetegning av et dekket bord">
+  <g stroke-width="1.15">
+    <path d="M78 42c1 16 3 26 10 32 7-6 9-16 10-32Z"/>
+    <path d="M88 74v48"/>
+    <path d="M78 128h20"/>
+    <path d="M202 42c1 16 3 26 10 32 7-6 9-16 10-32Z"/>
+    <path d="M212 74v48"/>
+    <path d="M202 128h20"/>
+    <ellipse cx="150" cy="128" rx="108" ry="26"/>
+    <path d="M42 128v16c0 14 48 26 108 26s108-12 108-26v-16"/>
+    <ellipse cx="112" cy="122" rx="22" ry="8"/>
+    <ellipse cx="188" cy="122" rx="22" ry="8"/>
+    <ellipse cx="112" cy="120" rx="12" ry="4"/>
+    <ellipse cx="188" cy="120" rx="12" ry="4"/>
+    <path d="M150 108c-8-10-4-18 4-20 6 6 4 14-4 20Z"/>
+    <path d="M150 108c8-10 4-18-4-20-6 6-4 14 4 20Z"/>
+    <path d="M58 168h28M214 168h28"/>
+    <path d="M64 168v28M80 168v28M220 168v28M236 168v28"/>
+    <path d="M50 196h44M206 196h44"/>
+    <path d="M62 156c8-16 18-22 28-16"/>
+    <path d="M238 156c-8-16-18-22-28-16"/>
+  </g>
+  <g stroke-width="0.5" opacity="0.8">
+    <path d="M54 124c22 8 50 12 96 12s74-4 96-12"/>
+    <path d="M66 138c20 8 46 12 84 12s64-4 84-12"/>
+    <path d="M82 52h12M206 52h12"/>
+    <path d="M86 86v32M210 86v32"/>
+    <path d="M68 176h12M220 176h12"/>
+    <path d="M104 118h16M180 118h16"/>
+  </g>
+</svg>

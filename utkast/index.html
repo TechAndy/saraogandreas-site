@@ -12,30 +12,12 @@
   <link rel="preload" href="/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/img/son-sonsbukta.webp" as="image" type="image/webp">
+  <link rel="preload" href="/img/hvitsten-hero-780.webp" as="image" type="image/webp" media="(max-width: 800px)">
+  <link rel="preload" href="/img/hvitsten-hero-1200.webp" as="image" type="image/webp" media="(min-width: 801px)">
   <link rel="stylesheet" href="/utkast/styles.css">
 </head>
 <body>
   <a class="skip" href="#hjem">Hopp til innhold</a>
-
-  <div class="envelope" id="envelope" role="dialog" aria-labelledby="envelope-title" aria-modal="true">
-    <div class="envelope-card">
-      <p class="envelope-kicker" id="envelope-title">Et brev til deg</p>
-      <div class="envelope-visual">
-        <div class="envelope-body"></div>
-        <div class="envelope-flap"></div>
-        <button class="wax" id="wax-seal" type="button" aria-label="Åpne invitasjonen">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="34" r="20" fill="none" stroke="#f7efe6" stroke-width="1"/>
-            <path d="M18 34c4-12 10-16 14-16s10 4 14 16" fill="none" stroke="#f7efe6" stroke-width="1"/>
-            <text x="32" y="41" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" fill="#f7efe6">S&amp;A</text>
-          </svg>
-        </button>
-      </div>
-      <button class="open-btn" id="open-invite" type="button">Åpne invitasjonen</button>
-      <button class="skip-invite" id="skip-invite" type="button">Hopp over</button>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -62,22 +44,39 @@
   <main>
     <section class="hero" id="hjem" aria-labelledby="hero-title">
       <picture>
-        <source srcset="/img/son-sonsbukta.webp" type="image/webp">
-        <img src="/img/son-sonsbukta.jpg" alt="Son og Sonsbukta, med sjøen i forgrunnen." width="1600" height="1067">
+        <source
+          type="image/webp"
+          srcset="/img/hvitsten-hero-780.webp 780w, /img/hvitsten-hero-1200.webp 1200w, /img/hvitsten-hero-1600.webp 1600w"
+          sizes="100vw">
+        <img
+          src="/img/hvitsten-hero-1200.jpg"
+          srcset="/img/hvitsten-hero-780.jpg 780w, /img/hvitsten-hero-1200.jpg 1200w, /img/hvitsten-hero-1600.jpg 1600w"
+          sizes="100vw"
+          width="1200"
+          height="1693"
+          alt="Hvitsten kirke, en brun trekirke med høyt tårn, i vinterlys."
+          fetchpriority="high">
       </picture>
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <p class="kicker">Velkommen til bryllupet til</p>
-        <h1 id="hero-title">Sara &amp; Andreas</h1>
-        <p class="hero-meta">Lørdag 5. juni 2027 · Hvitsten &amp; Son</p>
+        <div class="hero-card">
+          <p class="kicker">Velkommen til bryllupet til</p>
+          <h1 id="hero-title">Sara &amp; Andreas</h1>
+          <p class="hero-meta">Lørdag 5. juni 2027 · Hvitsten &amp; Son</p>
+        </div>
       </div>
-      <p class="credit">Foto: Espen Franck-Nielsen, <a href="https://commons.wikimedia.org/wiki/File:Son_sommer_13_laksa.jpg">Son sett fra Laksa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret.</p>
+      <p class="credit">Foto: Espen Franck-Nielsen, <a href="https://commons.wikimedia.org/wiki/File:2012hvitstenkpl.jpg">Hvitsten kirke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret og gjengitt i svart-hvitt.</p>
     </section>
 
     <div class="lace" aria-hidden="true"></div>
 
     <section class="band ivory reveal" aria-labelledby="welcome-title">
       <div class="wrap">
+        <div class="ornament" aria-hidden="true">
+          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
+          <img src="/utkast/art/peon.svg" alt="" width="42" height="42">
+          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
+        </div>
         <div class="section-head">
           <span class="script">Velkommen</span>
           <h2 id="welcome-title">Til vårt bryllup</h2>
@@ -102,68 +101,93 @@
 
     <section class="band blush reveal" id="program" aria-labelledby="program-title">
       <div class="wrap">
+        <div class="ornament" aria-hidden="true">
+          <img src="/utkast/art/ringer.svg" alt="" width="46" height="36">
+          <img src="/utkast/art/sloyfe.svg" alt="" width="54" height="34">
+          <img src="/utkast/art/konvolutt.svg" alt="" width="42" height="36">
+        </div>
         <div class="section-head">
           <span class="script">Program</span>
           <h2 id="program-title">Dagen</h2>
+          <p class="lede">Foreløpig – tider kommer</p>
         </div>
-        <div class="split">
-          <svg class="drawing" viewBox="0 0 320 280" role="img" aria-label="Gravert linjetegning av Hvitsten kirke">
-            <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M160 16v16"/>
-              <path d="M152 22h16"/>
-              <circle cx="160" cy="18" r="2"/>
-              <path d="M160 32 128 98h64Z"/>
-              <path d="M136 98h48v86h-48Z"/>
-              <path d="M144 112c0-7 4-12 8-12s8 5 8 12v14h-16Zm24 0c0-7 4-12 8-12s8 5 8 12v14h-16Z"/>
-              <path d="M92 136h44v48H92Zm92 0h44v48h-44Z"/>
-              <path d="M84 136 114 114l30 22M176 136l30-22 30 22"/>
-              <path d="M128 184c0-20 14-36 32-36s32 16 32 36"/>
-              <path d="M142 184v-22h36v22"/>
-              <path d="M148 184v-14h8v14m8 0v-14h8v14"/>
-              <path d="M118 184h84v18h-84Z"/>
-              <path d="M128 202h64"/>
-              <path d="M136 202v10h48v-10"/>
-              <path d="M48 228c20-8 34-8 54 0s34 8 54 0 34-8 54 0 34 8 54 0"/>
-              <path d="M56 242c20-7 34-7 54 0s34 7 54 0 34-7 54 0 34 7 54 0"/>
-              <path d="M140 46h40M138 58h44M136 70h48M134 82h52"/>
-            </g>
-          </svg>
-          <ol class="program">
-            <li>
-              <span class="when">12.00</span>
-              <div>
-                <h3>Vielse i Hvitsten kirke</h3>
-                <p>Lørdag 5. juni 2027</p>
-              </div>
-            </li>
-            <li>
-              <span class="when">[tid fylles inn]</span>
-              <div>
-                <h3>Feiring på Gælja i Son</h3>
-                <p>Tidspunkt kommer.</p>
-              </div>
-            </li>
-            <li>
-              <span class="when">·</span>
-              <div>
-                <h3>Videre program</h3>
-                <p>Kommer snart. [fylles inn]</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+        <ol class="timeline">
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/kirke.svg" alt="Gravert linjetegning av Hvitsten kirke" width="440" height="560">
+            </div>
+            <div class="event-copy">
+              <p class="when">12.00</p>
+              <h3>Vielse i Hvitsten kirke</h3>
+              <p>Lørdag 5. juni 2027</p>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/gaelja.svg" alt="Gravert linjetegning av Gælja i Son" width="560" height="380">
+            </div>
+            <div class="event-copy">
+              <p class="when">[tid fylles inn]</p>
+              <h3>Feiring på Gælja i Son</h3>
+              <p>Tidspunkt kommer.</p>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/bord.svg" alt="Gravert linjetegning av et dekket bord" width="300" height="230">
+            </div>
+            <div class="event-copy">
+              <p class="when">[tid fylles inn]</p>
+              <h3>Middag</h3>
+              <p>Foreløpig – tider kommer</p>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/skaal.svg" alt="Gravert linjetegning av to champagneglass" width="260" height="250">
+            </div>
+            <div class="event-copy">
+              <p class="when">[tid fylles inn]</p>
+              <h3>Taler og skål</h3>
+              <p>Foreløpig – tider kommer</p>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/kake.svg" alt="Gravert linjetegning av en bryllupskake" width="240" height="270">
+            </div>
+            <div class="event-copy">
+              <p class="when">[tid fylles inn]</p>
+              <h3>Kake</h3>
+              <p>Foreløpig – tider kommer</p>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-art">
+              <img src="/utkast/art/dans.svg" alt="Gravert linjetegning av et dansende par" width="280" height="300">
+            </div>
+            <div class="event-copy">
+              <p class="when">[tid fylles inn]</p>
+              <h3>Første dans og fest</h3>
+              <p>Foreløpig – tider kommer</p>
+            </div>
+          </li>
+        </ol>
         <figure class="photo-block">
           <picture>
             <source srcset="/img/hvitsten-kirke.webp" type="image/webp">
-            <img src="/img/hvitsten-kirke.jpg" alt="Hvitsten kirke." width="1200" height="1600">
+            <img src="/img/hvitsten-kirke.jpg" alt="Hvitsten kirke." width="768" height="992">
           </picture>
-          <figcaption class="place-credit">Foto: Jan-Tore Egge, <a href="https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg">Hvitsten kirke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret.</figcaption>
+          <figcaption class="place-credit">Foto: Jan-Tore Egge, <a href="https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg">Hvitsten kirke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret og gjengitt i svart-hvitt.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="band ivory reveal" id="dresscode" aria-labelledby="dresscode-title">
       <div class="wrap">
+        <div class="ornament" aria-hidden="true">
+          <img src="/utkast/art/sloyfe.svg" alt="" width="54" height="34">
+        </div>
         <div class="section-head">
           <span class="script">Antrekk</span>
           <h2 id="dresscode-title">Dresscode</h2>
@@ -193,65 +217,27 @@
 
     <section class="band ivory reveal" id="transport" aria-labelledby="transport-title">
       <div class="wrap">
+        <div class="ornament" aria-hidden="true">
+          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
+        </div>
         <div class="section-head">
           <span class="script">Veien</span>
           <h2 id="transport-title">Transport</h2>
           <p class="lede">Vi jobber med transport fra kirken til Son – mer info kommer.</p>
-        </div>
-        <div class="venue-art" aria-hidden="true">
-          <svg viewBox="0 0 88 88">
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M18 58h40l10 12H18Z"/>
-              <path d="M26 58V44h24l8 14"/>
-              <circle cx="30" cy="72" r="4"/>
-              <circle cx="58" cy="72" r="4"/>
-            </g>
-          </svg>
-          <svg viewBox="0 0 88 88">
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M8 52c10-8 18-8 28 0s18 8 28 0 18-8 28 0"/>
-              <path d="M8 64c10-8 18-8 28 0s18 8 28 0 18-8 28 0"/>
-            </g>
-          </svg>
         </div>
       </div>
     </section>
 
     <section class="band blush reveal" id="gaveonsker" aria-labelledby="gift-title">
       <div class="wrap">
+        <div class="ornament" aria-hidden="true">
+          <img src="/utkast/art/peon.svg" alt="" width="42" height="42">
+          <img src="/utkast/art/ringer.svg" alt="" width="46" height="36">
+        </div>
         <div class="section-head">
           <span class="script">Gaver</span>
           <h2 id="gift-title">Gaveønsker</h2>
           <p class="lede">Kommer snart. [fylles inn]</p>
-        </div>
-        <div class="venue-art" aria-hidden="true">
-          <svg viewBox="0 0 88 88">
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M30 18c0 16 4 24 10 28v20"/>
-              <path d="M22 18h16c0 10-3 16-8 18-5-2-8-8-8-18Z"/>
-              <path d="M58 18c0 16-4 24-10 28v20"/>
-              <path d="M50 18h16c0 10-3 16-8 18-5-2-8-8-8-18Z"/>
-              <path d="M34 70h12M50 70h12"/>
-            </g>
-          </svg>
-          <svg viewBox="0 0 88 88">
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M44 74c0-16 0-26 0-34"/>
-              <path d="M44 48c-10-2-18-10-16-20 8 2 14 8 16 16"/>
-              <path d="M44 48c10-2 18-10 16-20-8 2-14 8-16 16"/>
-              <path d="M44 40c-6-10-3-20 5-24 4 8 1 16-5 24"/>
-              <circle cx="44" cy="38" r="3.5"/>
-            </g>
-          </svg>
-          <svg viewBox="0 0 88 88">
-            <g fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M16 50 44 30l28 20"/>
-              <path d="M24 50h40v22H24Z"/>
-              <path d="M34 58h8v10h-8Zm12 0h8v10h-8Z"/>
-              <path d="M12 72h64"/>
-              <path d="M10 80c10-6 16-6 26 0s16 6 26 0 16-6 26 0"/>
-            </g>
-          </svg>
         </div>
       </div>
     </section>
