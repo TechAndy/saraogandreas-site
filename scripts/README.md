@@ -2,7 +2,7 @@
 
 Saras side på `/sara/` leser bare den krypterte filen `sara/data.enc.json`. Repoet er offentlig, så **klartekst med ekte bryllupsdata skal aldri committes**.
 
-Den fila som ligger i repoet nå er en **demo** laget av åpenbart falske eksempeldata (navn som «Gjest 1», fiktive beløp). Demopassordet er `demo-passord-endres`. **Den ekte fila skal erstatte demofila** før siden tas i bruk med ekte plan.
+`sara/data.enc.json` er den krypterte fila siden leser. Passordet skal ikke ligge i repoet.
 
 Masterfila er Google-arket «Bryllupsplan». Arket skal ikke skrives til. En ukentlig jobb kan lage JSON etter skjemaet under, kryptere den, og committe bare `sara/data.enc.json`.
 
@@ -48,17 +48,11 @@ node scripts/decrypt-data.mjs sara/data.enc.json /tmp/sjekk.plain.json
 
 Uten utfil skrives klartekst til stdout. Ikke lagre den i repoet.
 
-## Demofila
-
-```bash
-SARA_PAGE_PASSWORD='demo-passord-endres' node scripts/decrypt-data.mjs
-```
-
-Når ekte data er klare: krypter på nytt med det ekte passordet, erstatt `sara/data.enc.json`, og commit bare den krypterte fila.
+Når dataene endres: krypter på nytt, erstatt `sara/data.enc.json`, og commit bare den krypterte fila.
 
 ## Klartekst-skjema
 
-Alle seksjoner er valgfrie. Mangler en seksjon, skjuler siden den.
+Alle seksjoner og enkeltfelt er valgfrie. Mangler et felt, en liste eller en hel seksjon, skjuler siden det. Tomme kort vises ikke.
 
 ```json
 {
@@ -68,7 +62,7 @@ Alle seksjoner er valgfrie. Mangler en seksjon, skjuler siden den.
   },
   "overview": {
     "figures": [{ "label": "Dager igjen", "value": "158" }],
-    "roles": [{ "role": "Toastmaster", "name": "Gjest 1", "status": "avklart", "note": "" }]
+    "roles": [{ "role": "Toastmaster", "name": "Navn", "status": "avklart", "note": "" }]
   },
   "tasks": [
     {
@@ -105,7 +99,7 @@ Alle seksjoner er valgfrie. Mangler en seksjon, skjuler siden den.
     "summary": { "yes": 1, "no": 0, "noAnswer": 1, "total": 2 },
     "list": [
       {
-        "name": "Gjest 1",
+        "name": "Navn",
         "side": "Sara",
         "rsvp": "ja",
         "allergies": "",
@@ -114,7 +108,7 @@ Alle seksjoner er valgfrie. Mangler en seksjon, skjuler siden den.
       }
     ]
   },
-  "seating": [{ "table": "Bord 1", "guests": ["Gjest 1", "Gjest 2"] }],
+  "seating": [{ "table": "Bord 1", "guests": ["Navn"] }],
   "budget": {
     "totals": [{ "label": "Estimert", "value": "10000" }],
     "items": [
