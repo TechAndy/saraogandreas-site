@@ -73,15 +73,24 @@
         <button type="button" id="logout" class="ghost">Logg ut</button>
       </header>
 
-      <main id="screens">
-        <section id="screen-hjem" class="screen" data-title="Hjem"></section>
-        <section id="screen-oppgaver" class="screen" data-title="Oppgaver" hidden></section>
-        <section id="screen-gjester" class="screen" data-title="Gjester" hidden></section>
-        <section id="screen-leverandorer" class="screen" data-title="Leverandører" hidden></section>
-        <section id="screen-budsjett" class="screen" data-title="Budsjett" hidden></section>
-        <section id="screen-dagen" class="screen" data-title="Dagen" hidden></section>
-        <section id="screen-mer" class="screen" data-title="Mer" hidden></section>
-      </main>
+      <div class="workspace-body" id="workspace-body">
+        <main id="screens">
+          <section id="screen-hjem" class="screen" data-title="Hjem"></section>
+          <section id="screen-oppgaver" class="screen" data-title="Oppgaver" hidden></section>
+          <section id="screen-gjester" class="screen" data-title="Gjester" hidden></section>
+          <section id="screen-leverandorer" class="screen" data-title="Leverandører" hidden></section>
+          <section id="screen-budsjett" class="screen" data-title="Budsjett" hidden></section>
+          <section id="screen-dagen" class="screen" data-title="Dagen" hidden></section>
+          <section id="screen-mer" class="screen" data-title="Mer" hidden></section>
+        </main>
+        <aside id="detail-sheet" class="detail-sheet" hidden>
+          <div class="detail-sheet-bar">
+            <button type="button" id="detail-back" class="back-btn">Tilbake</button>
+            <h2 id="detail-heading">Detaljer</h2>
+          </div>
+          <div id="detail-body" class="detail-body"></div>
+        </aside>
+      </div>
     </div>
   </div>
 
