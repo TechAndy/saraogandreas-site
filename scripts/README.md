@@ -96,7 +96,7 @@ Alle seksjoner og enkeltfelt er valgfrie. Mangler et felt, en liste eller en hel
     }
   ],
   "guests": {
-    "summary": { "yes": 1, "no": 0, "noAnswer": 1, "total": 2 },
+    "summary": { "yes": 1, "no": 0, "noAnswer": 1, "total": 2, "saveTheDate": "15/15 svart" },
     "list": [
       {
         "name": "Navn",
@@ -138,5 +138,7 @@ Alle seksjoner og enkeltfelt er valgfrie. Mangler et felt, en liste eller en hel
 ```
 
 `owner` på oppgaver bør være `Sara`, `Andreas` eller `Begge`, slik at filtrene treffer. `status` på timeplanen vises som bekreftet eller utkast.
+
+`guests.summary.saveTheDate` er valgfri tekst, for eksempel `15/15 svart`. Når feltet finnes, vises det som «Save the date». Mangler feltet, skjules det.
 
 `.gitignore` utelater `*.plain.json`, `data/` og lignende klartekstfiler.

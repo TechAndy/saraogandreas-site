@@ -2,13 +2,14 @@
  * Caches the static shell and the encrypted file.
  * Never caches decrypted wedding data.
  */
-const CACHE = "sara-shell-v3";
+const CACHE = "sara-shell-v4";
 const SHELL = [
   "/sara/",
   "/sara/index.html",
   "/sara/styles.css",
   "/sara/app.js",
   "/sara/manifest.webmanifest",
+  "/sara/fonts/pacifico.woff2",
   "/sara/apple-touch-icon.png",
   "/sara/icons/icon-192.png",
   "/sara/icons/icon-512.png",

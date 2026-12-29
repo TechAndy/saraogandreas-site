@@ -306,6 +306,7 @@
         ["Nei", s.no],
         ["Ikke svart", s.noAnswer],
         ["Totalt", s.total],
+        ["Save the date", s.saveTheDate],
       ].filter(([, value]) => hasValue(value));
       if (figures.length) {
         parts.push(card("Svar", `<div class="grid-2">${figures.map(([label, value]) => figure(label, value)).join("")}</div>`));

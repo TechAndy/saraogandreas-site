@@ -7,7 +7,7 @@
   <meta name="description" content="Privat bryllupsplan.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#f8e8ee">
+  <meta name="theme-color" content="#ff4fa3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Sara">
@@ -15,11 +15,21 @@
   <link rel="manifest" href="/sara/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/sara/apple-touch-icon.png">
   <link rel="icon" href="/sara/icons/icon-192.png" type="image/png">
+  <link rel="preload" href="/sara/fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sara/styles.css">
 </head>
 <body>
+  <div class="sparkles" aria-hidden="true"></div>
+
   <div id="login" class="login">
     <div class="login-card">
+      <div class="crown" aria-hidden="true">
+        <svg viewBox="0 0 64 40" width="72" height="44">
+          <path d="M6 30 10 12l12 10L32 6l10 16 12-10 4 18H6Z" fill="#fff7fb" stroke="#ffd36a" stroke-width="2"/>
+          <rect x="8" y="28" width="48" height="7" rx="3" fill="#ffd36a"/>
+          <circle cx="32" cy="8" r="3" fill="#ff4fa3"/>
+        </svg>
+      </div>
       <p class="eyebrow">Privat side</p>
       <h1>Hei, Sara</h1>
       <p class="muted">Skriv inn passordet for å åpne bryllupsplanen.</p>
