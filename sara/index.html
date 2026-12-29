@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sara · Bryllupsplan</title>
+  <meta name="description" content="Privat bryllupsplan.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f8e8ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sara">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/sara/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/sara/apple-touch-icon.png">
+  <link rel="icon" href="/sara/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/sara/styles.css">
+</head>
+<body>
+  <div id="login" class="login">
+    <div class="login-card">
+      <p class="eyebrow">Privat side</p>
+      <h1>Hei, Sara</h1>
+      <p class="muted">Skriv inn passordet for å åpne bryllupsplanen.</p>
+      <form id="login-form" method="post" action="/sara/">
+        <label for="password">Passord</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <label class="remember">
+          <input id="remember" type="checkbox">
+          Husk meg på denne enheten
+        </label>
+        <button type="submit" class="primary">Åpne planen</button>
+        <p id="login-error" class="error" hidden></p>
+      </form>
+      <section class="install" aria-labelledby="install-title">
+        <h2 id="install-title">Legg til som app</h2>
+        <p>På iPhone: åpne denne siden i Safari, trykk Del-knappen, og velg «Legg til på Hjem-skjerm».</p>
+        <p>På Mac: åpne siden i Safari og velg Arkiv → Legg til i Dock.</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <nav class="tabs" aria-label="Hovedmeny">
+      <p class="nav-brand">Sara</p>
+      <button type="button" data-screen="hjem" class="active">Hjem</button>
+      <button type="button" data-screen="oppgaver">Oppgaver</button>
+      <button type="button" data-screen="gjester">Gjester</button>
+      <button type="button" data-screen="leverandorer"><span class="nav-full">Leverandører</span><span class="nav-short">Lev.</span></button>
+      <button type="button" data-screen="budsjett">Budsjett</button>
+      <button type="button" data-screen="dagen">Dagen</button>
+      <button type="button" data-screen="mer">Mer</button>
+    </nav>
+
+    <div class="workspace">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Bryllupsplan</p>
+          <h1 id="screen-title">Hjem</h1>
+          <p id="updated" class="muted small"></p>
+        </div>
+        <button type="button" id="logout" class="ghost">Logg ut</button>
+      </header>
+
+      <main id="screens">
+        <section id="screen-hjem" class="screen" data-title="Hjem"></section>
+        <section id="screen-oppgaver" class="screen" data-title="Oppgaver" hidden></section>
+        <section id="screen-gjester" class="screen" data-title="Gjester" hidden></section>
+        <section id="screen-leverandorer" class="screen" data-title="Leverandører" hidden></section>
+        <section id="screen-budsjett" class="screen" data-title="Budsjett" hidden></section>
+        <section id="screen-dagen" class="screen" data-title="Dagen" hidden></section>
+        <section id="screen-mer" class="screen" data-title="Mer" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/sara/app.js"></script>
+</body>
+</html>
