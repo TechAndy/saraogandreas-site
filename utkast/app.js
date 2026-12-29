@@ -1,62 +1,68 @@
 (() => {
   const WEDDING_MS = Date.parse("2027-06-05T10:00:00Z"); // 12:00 Europe/Oslo
-  const tabs = ["hjem", "overnatting", "transport", "gaveonsker"];
+  const STORAGE_KEY = "sara-utkast-opened";
+  const envelope = document.getElementById("envelope");
   const menuBtn = document.getElementById("menu-btn");
-  const nav = document.getElementById("site-nav");
+  const menu = document.getElementById("menu");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function currentTab() {
-    const hash = (location.hash || "#hjem").slice(1);
-    return tabs.includes(hash) ? hash : "hjem";
+  function closeInvite() {
+    try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* ignore */ }
+    envelope.classList.add("is-open");
+    const hide = () => { envelope.hidden = true; };
+    if (reduceMotion) hide();
+    else window.setTimeout(hide, 700);
   }
 
-  function showTab(name, { focus = false } = {}) {
-    tabs.forEach((tab) => {
-      const panel = document.getElementById(`panel-${tab}`);
-      const link = document.querySelector(`.site-nav a[data-tab="${tab}"]`);
-      const active = tab === name;
-      if (panel) {
-        panel.hidden = !active;
-        panel.classList.toggle("is-active", active);
-      }
-      if (link) {
-        if (active) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      }
-    });
-    closeMenu();
-    if (focus) {
-      const heading = document.querySelector(`#panel-${name} h1, #panel-${name} h2`);
-      if (heading) heading.focus({ preventScroll: true });
-    }
-    window.scrollTo(0, 0);
+  let alreadyOpen = false;
+  try { alreadyOpen = sessionStorage.getItem(STORAGE_KEY) === "1"; } catch { alreadyOpen = false; }
+  if (alreadyOpen) {
+    envelope.hidden = true;
   }
+
+  document.getElementById("open-invite").addEventListener("click", closeInvite);
+  document.getElementById("skip-invite").addEventListener("click", closeInvite);
+  document.getElementById("wax-seal").addEventListener("click", closeInvite);
 
   function closeMenu() {
-    nav.classList.remove("is-open");
+    menu.classList.remove("is-open");
     menuBtn.setAttribute("aria-expanded", "false");
   }
 
   menuBtn.addEventListener("click", () => {
-    const open = !nav.classList.contains("is-open");
-    nav.classList.toggle("is-open", open);
+    const open = !menu.classList.contains("is-open");
+    menu.classList.toggle("is-open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-tab]");
-    if (!link) return;
-    event.preventDefault();
-    const tab = link.dataset.tab;
-    history.pushState(null, "", `#${tab}`);
-    showTab(tab, { focus: true });
-  });
+  const links = [...menu.querySelectorAll("a[href^='#']")];
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
 
-  window.addEventListener("hashchange", () => showTab(currentTab()));
-  window.addEventListener("popstate", () => showTab(currentTab()));
+  function markCurrent() {
+    const y = window.scrollY + 90;
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.offsetTop <= y) current = section;
+    });
+    links.forEach((link) => {
+      const active = current && link.getAttribute("href") === `#${current.id}`;
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("scroll", markCurrent, { passive: true });
+  markCurrent();
 
   function tick() {
     const diff = Math.max(0, WEDDING_MS - Date.now());
@@ -72,7 +78,6 @@
     });
   }
 
-  showTab(currentTab());
   tick();
   setInterval(tick, 1000);
 })();
