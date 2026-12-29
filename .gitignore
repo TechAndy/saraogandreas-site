@@ -1,0 +1,10 @@
+# Plaintext wedding data must never be committed
+*.plain.json
+*.plaintext.json
+data/
+.env
+.env.*
+
+# Local encrypt/decrypt scratch files
+/tmp-sara/
+scripts/*.plain.json

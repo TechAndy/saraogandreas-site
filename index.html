@@ -103,7 +103,6 @@
       color: var(--ink);
     }
     figure { margin: 0; background: #ece6d8; }
-    figure img { width: 100%; }
     figcaption, .credit {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
@@ -130,17 +129,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 18px;
       }
-      .split .card {
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-      }
-      .split .card-body { flex: 1; }
-      .split figure img {
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        object-position: center 28%;
-      }
+      .split .card { margin: 0; }
     }
   </style>
 </head>
