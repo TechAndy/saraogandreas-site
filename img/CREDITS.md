@@ -1,8 +1,15 @@
 # Bildekreditering
 
-Bildene på den offentlige forsiden er lastet ned fra Wikimedia Commons og lagret lokalt i dette repoet. De er skalert og komprimert (JPEG/WebP). Bearbeidede versjoner er fortsatt under samme lisens som originalen.
+Bildene er lastet ned fra Wikimedia Commons og lagret lokalt. De er beskåret, skalert og komprimert. Bearbeidede versjoner er fortsatt under samme lisens som originalen.
 
-## Hvitsten kirke
+## Hvitsten kirke, hero
+
+- Fil: [2012hvitstenkpl.jpg](https://commons.wikimedia.org/wiki/File:2012hvitstenkpl.jpg)
+- Fotograf: Espen Franck-Nielsen
+- Lisens: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Lokale filer: `hvitsten-hero-780`, `hvitsten-hero-1200`, `hvitsten-hero-1600` (JPEG og WebP)
+
+## Hvitsten kirke, sommer
 
 - Fil: [Hvitsten kirke.jpg](https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg)
 - Fotograf: Jan-Tore Egge
