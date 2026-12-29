@@ -1,6 +1,6 @@
 # Bildekreditering
 
-Bildene er lastet ned fra Wikimedia Commons og lagret lokalt. De er beskåret, skalert og komprimert. Bearbeidede versjoner er fortsatt under samme lisens som originalen.
+Bildene er lastet ned fra Wikimedia Commons og lagret lokalt. De er beskåret, skalert og komprimert. På utkast-siden vises de i svart-hvitt. Bearbeidede versjoner er fortsatt under samme lisens som originalen.
 
 ## Hvitsten kirke, hero
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" fill="none" stroke="#6e3f45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gravert linjetegning av et dansende par">
+  <g stroke-width="1.2">
+    <!-- bride -->
+    <circle cx="104" cy="48" r="13"/>
+    <path d="M92 44c2-12 16-16 24-6"/>
+    <path d="M112 36c6 2 8 8 6 14"/>
+    <path d="M104 61v12"/>
+    <path d="M90 76c-10 2-18-2-24-10"/>
+    <path d="M118 78c12 4 22 12 28 22"/>
+    <path d="M92 74h24l6 40H86Z"/>
+    <path d="M86 114c-12 28-18 58-14 92 16 12 40 14 58 4 6-32 2-64-8-96"/>
+    <path d="M86 206c-2 16 0 32 6 46"/>
+    <path d="M118 208c2 16 0 32-4 46"/>
+    <path d="M84 252c8 5 16 5 24 0"/>
+    <path d="M108 252c8 5 16 5 24 0"/>
+
+    <!-- groom -->
+    <circle cx="176" cy="44" r="13"/>
+    <path d="M164 40c4-10 18-12 26-2"/>
+    <path d="M176 57v12"/>
+    <path d="M160 74c-10 8-18 16-22 26"/>
+    <path d="M192 72c12 0 24-6 34-16"/>
+    <path d="M158 70h36l4 62h-44Z"/>
+    <path d="M168 70l8 16 8-16"/>
+    <path d="M176 86v40"/>
+    <path d="M160 132v78"/>
+    <path d="M192 132v78"/>
+    <path d="M154 210c0 16 2 30 8 44"/>
+    <path d="M190 210c2 16 2 30-2 44"/>
+    <path d="M152 252c8 5 16 5 24 0"/>
+    <path d="M180 252c8 5 16 5 24 0"/>
+
+    <path d="M46 270c28-10 52-10 80 0s52 10 80 0 40-8 52 0"/>
+  </g>
+  <g stroke-width="0.55" opacity="0.8">
+    <path d="M98 46c3 2 8 2 12 0"/>
+    <path d="M170 42c3 2 8 2 12 0"/>
+    <path d="M96 84v24M112 84v24"/>
+    <path d="M90 128c2 22 2 44 0 66"/>
+    <path d="M104 130c0 24 0 46-2 68"/>
+    <path d="M118 130c2 22 2 44 0 64"/>
+    <path d="M88 150c14 6 28 6 42 0"/>
+    <path d="M86 172c16 6 32 6 46 0"/>
+    <path d="M86 194c16 6 32 6 46 0"/>
+    <path d="M164 96h28M164 108h28M164 120h28"/>
+    <path d="M166 150v48M186 150v48"/>
+    <path d="M92 220c2 12 4 22 6 30"/>
+    <path d="M114 222c0 12-2 22-4 30"/>
+    <path d="M160 224c0 12 2 22 4 28"/>
+    <path d="M186 224c2 12 2 22 0 28"/>
+    <path d="M62 278h30M128 284h28M196 278h28"/>
+  </g>
+</svg>

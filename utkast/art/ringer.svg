@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 72" fill="none" stroke="#6e3f45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Graverte ringer">
+  <g stroke-width="1.1">
+    <ellipse cx="36" cy="40" rx="16" ry="18"/>
+    <ellipse cx="56" cy="40" rx="16" ry="18"/>
+    <ellipse cx="36" cy="40" rx="11" ry="13"/>
+    <ellipse cx="56" cy="40" rx="11" ry="13"/>
+    <path d="M32 24c1-4 4-6 7-5"/>
+    <path d="M52 24c1-4 4-6 7-5"/>
+  </g>
+  <g stroke-width="0.45" opacity="0.8">
+    <path d="M26 34c2 6 2 12 0 16"/>
+    <path d="M66 34c-2 6-2 12 0 16"/>
+  </g>
+</svg>
