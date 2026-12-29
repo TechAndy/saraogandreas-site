@@ -2,7 +2,7 @@
  * Caches the static shell and the encrypted file.
  * Never caches decrypted wedding data.
  */
-const CACHE = "sara-shell-v1";
+const CACHE = "sara-shell-v2";
 const SHELL = [
   "/sara/",
   "/sara/index.html",

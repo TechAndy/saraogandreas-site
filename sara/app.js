@@ -183,13 +183,16 @@
 
   function showScreen(name) {
     document.querySelectorAll(".screen").forEach((screen) => {
-      screen.hidden = screen.id !== `screen-${name}`;
+      const active = screen.id === `screen-${name}`;
+      screen.hidden = !active;
+      screen.classList.toggle("is-entering", active);
     });
     document.querySelectorAll(".tabs button").forEach((button) => {
       button.classList.toggle("active", button.dataset.screen === name);
     });
     const current = document.getElementById(`screen-${name}`);
     titleEl.textContent = current ? current.dataset.title : "Hjem";
+    window.scrollTo(0, 0);
   }
 
   function renderAll() {
@@ -204,31 +207,32 @@
 
   function renderHome() {
     const root = document.getElementById("screen-hjem");
-    const parts = [];
-    parts.push(card("Nedtelling", countdownHtml()));
+    const parts = [`<div class="home-countdown">${card("Nedtelling", countdownHtml())}</div>`];
 
     const figures = plan.overview && Array.isArray(plan.overview.figures) ? plan.overview.figures : [];
     if (figures.length) {
-      parts.push(card("Nøkkeltall", `<div class="grid-2">${figures.map((item) => (
+      parts.push(`<div class="home-figures">${card("Nøkkeltall", `<div class="grid-2">${figures.map((item) => (
         `<div class="figure"><span class="muted small">${esc(item.label)}</span><strong>${esc(item.value)}</strong></div>`
-      )).join("")}</div>`));
+      )).join("")}</div>`)}</div>`);
     }
 
     const roles = plan.overview && Array.isArray(plan.overview.roles) ? plan.overview.roles : [];
     if (roles.length) {
-      parts.push(card("Roller", listHtml(roles.map((role) => (
+      parts.push(`<div class="home-roles">${card("Roller", listHtml(roles.map((role) => (
         `<h3>${esc(role.role)}</h3><p class="meta">${esc(role.name)} · ${esc(role.status)}</p>${note(role.note)}`
-      )))));
+      ))))}</div>`);
     }
 
     const openTasks = Array.isArray(plan.tasks)
       ? plan.tasks.filter((task) => !isDone(task.status)).slice(0, 4)
       : [];
     if (openTasks.length) {
-      parts.push(card("Neste oppgaver", listHtml(openTasks.map(taskItem))));
+      parts.push(`<div class="home-tasks">${card("Neste oppgaver", listHtml(openTasks.map(taskItem)))}</div>`);
     }
 
-    root.innerHTML = parts.join("") || emptyCard("Ingen oversikt ennå.");
+    root.innerHTML = parts.length > 1 || figures.length || roles.length || openTasks.length
+      ? `<div class="home-grid">${parts.join("")}</div>`
+      : emptyCard("Ingen oversikt ennå.");
   }
 
   function renderTasks() {
@@ -255,7 +259,18 @@
           ${statuses.map((status) => `<button type="button" class="chip ${status === taskStatus ? "active" : ""}" data-status="${esc(status)}">${esc(status)}</button>`).join("")}
         </div>
       </div>
-      ${filtered.length ? `<div class="card"><ul class="list">${filtered.map((task) => `<li class="item">${taskItem(task)}</li>`).join("")}</ul></div>` : emptyCard("Ingen oppgaver matcher filteret.")}
+      ${filtered.length ? `<div class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Nr</th><th>Oppgave</th><th>Hvem</th><th>Status</th><th>Periode</th><th>Frist</th><th>Notat</th></tr></thead>
+        <tbody>${filtered.map((task) => `<tr>
+          <td data-label="Nr">${esc(task.nr)}</td>
+          <td class="primary-cell" data-label="Oppgave"><strong>${esc(task.task)}</strong></td>
+          <td data-label="Hvem">${esc(task.owner)}</td>
+          <td data-label="Status">${esc(task.status)}</td>
+          <td data-label="Periode">${esc(task.period)}</td>
+          <td data-label="Frist">${esc(task.deadline)}</td>
+          <td data-label="Notat">${esc(task.note)}</td>
+        </tr>`).join("")}</tbody>
+      </table></div></div>` : emptyCard("Ingen oppgaver matcher filteret.")}
     `;
     root.querySelector("#owner-filters").addEventListener("click", (event) => {
       const button = event.target.closest("button[data-owner]");
@@ -293,12 +308,17 @@
         <h2>Gjester</h2>
         <label for="guest-search">Søk</label>
         <input id="guest-search" type="search" value="${esc(guestQuery)}" placeholder="Søk etter navn">
-        <ul class="list" style="margin-top:12px">${list.map((guest) => `<li class="item">
-          <h3>${esc(guest.name)}</h3>
-          <p class="meta">${esc(guest.side)} · ${esc(guest.rsvp)}${guest.bus ? ` · buss: ${esc(guest.bus)}` : ""}</p>
-          ${guest.allergies ? `<p class="meta">Allergi: ${esc(guest.allergies)}</p>` : ""}
-          ${note(guest.note)}
-        </li>`).join("") || `<li class="empty">Ingen treff.</li>`}</ul>
+        <div class="table-wrap" style="margin-top:12px"><table>
+          <thead><tr><th>Navn</th><th>Side</th><th>Svar</th><th>Allergi</th><th>Buss</th><th>Notat</th></tr></thead>
+          <tbody>${list.map((guest) => `<tr>
+            <td class="primary-cell" data-label="Navn"><strong>${esc(guest.name)}</strong></td>
+            <td data-label="Side">${esc(guest.side)}</td>
+            <td data-label="Svar">${esc(guest.rsvp)}</td>
+            <td data-label="Allergi">${esc(guest.allergies)}</td>
+            <td data-label="Buss">${esc(guest.bus)}</td>
+            <td data-label="Notat">${esc(guest.note)}</td>
+          </tr>`).join("") || `<tr><td class="empty" colspan="6">Ingen treff.</td></tr>`}</tbody>
+        </table></div>
       </div>`);
     }
     if (seating.length) {
@@ -335,13 +355,13 @@
       if (!groups[status]) groups[status] = [];
       groups[status].push(vendor);
     });
-    const parts = Object.keys(groups).map((status) => card(status, listHtml(groups[status].map((vendor) => {
+    const parts = [`<div class="vendor-grid">${Object.keys(groups).map((status) => card(status, listHtml(groups[status].map((vendor) => {
       const related = offers.filter((offer) => offer.vendor === vendor.name);
       return `<h3>${esc(vendor.name)}</h3>
         <p class="meta">${esc(vendor.category)} · ${esc(vendor.price)}</p>
         ${note(vendor.note)}
         ${related.map(offerHtml).join("")}`;
-    }))));
+    }))))}</div>`];
     const unmatched = offers.filter((offer) => !vendors.some((vendor) => vendor.name === offer.vendor));
     if (unmatched.length) {
       parts.push(card("Tilbud", unmatched.map(offerHtml).join("")));
@@ -363,12 +383,17 @@
       parts.push(card("Totalt", `<div class="grid-2">${budget.totals.map((item) => figure(item.label, item.value)).join("")}</div>`));
     }
     if (Array.isArray(budget.items) && budget.items.length) {
-      parts.push(card("Poster", listHtml(budget.items.map((item) => (
-        `<h3>${esc(item.post)}</h3>
-         <p class="meta">Estimat ${esc(item.estimate)} · faktisk ${esc(item.actual)}</p>
-         <p class="meta">Betalt ${esc(item.paid)} · gjenstår ${esc(item.remaining)}</p>
-         ${note(item.note)}`
-      )))));
+      parts.push(card("Poster", `<div class="table-wrap"><table>
+        <thead><tr><th>Post</th><th>Estimat</th><th>Faktisk</th><th>Betalt</th><th>Gjenstår</th><th>Notat</th></tr></thead>
+        <tbody>${budget.items.map((item) => `<tr>
+          <td class="primary-cell" data-label="Post"><strong>${esc(item.post)}</strong></td>
+          <td data-label="Estimat">${esc(item.estimate)}</td>
+          <td data-label="Faktisk">${esc(item.actual)}</td>
+          <td data-label="Betalt">${esc(item.paid)}</td>
+          <td data-label="Gjenstår">${esc(item.remaining)}</td>
+          <td data-label="Notat">${esc(item.note)}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>`));
     }
     root.innerHTML = parts.join("") || emptyCard("Ingen budsjett ennå.");
   }

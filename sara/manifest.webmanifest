@@ -6,7 +6,7 @@
   "start_url": "/sara/",
   "scope": "/sara/",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f8e8ee",
   "theme_color": "#d4789a",
   "icons": [
