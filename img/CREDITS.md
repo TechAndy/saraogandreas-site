@@ -1,0 +1,19 @@
+# Bildekreditering
+
+Bildene på den offentlige forsiden er lastet ned fra Wikimedia Commons og lagret lokalt i dette repoet. De er skalert og komprimert (JPEG/WebP). Bearbeidede versjoner er fortsatt under samme lisens som originalen.
+
+## Hvitsten kirke
+
+- Fil: [Hvitsten kirke.jpg](https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg)
+- Fotograf: Jan-Tore Egge
+- Lisens: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Lokale filer: `hvitsten-kirke.jpg`, `hvitsten-kirke.webp`
+
+## Son / Sonsbukta
+
+Det fantes ikke noe fritt lisensiert foto av Gælja på Wikimedia Commons. Derfor brukes et bilde av Son sett fra Laksa, som viser Sonsbukta og havneområdet.
+
+- Fil: [Son sommer 13 laksa.jpg](https://commons.wikimedia.org/wiki/File:Son_sommer_13_laksa.jpg)
+- Fotograf: Espen Franck-Nielsen
+- Lisens: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Lokale filer: `son-sonsbukta.jpg`, `son-sonsbukta.webp`
