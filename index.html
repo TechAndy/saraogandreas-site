@@ -4,37 +4,206 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sara og Andreas · 5. juni 2027</title>
-  <meta name="description" content="Bryllupet til Sara og Andreas, lørdag 5. juni 2027.">
+  <meta name="description" content="Velkommen til bryllupet til Sara og Andreas, lørdag 5. juni 2027. Vielse i Hvitsten kirke kl. 12.00, deretter fest på Gælja i Son.">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta property="og:title" content="Sara og Andreas · 5. juni 2027">
+  <meta property="og:description" content="Vi gifter oss lørdag 5. juni 2027. Vielse i Hvitsten kirke kl. 12.00, og fest på Gælja i Son etterpå.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saraogandreas.no/">
+  <meta property="og:locale" content="nb_NO">
+  <link rel="canonical" href="https://saraogandreas.no/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
-    :root { --ink:#2c3328; --muted:#5e6758; --line:#d9d2c3; --paper:#f7f3ea; --card:#fffdf8; --accent:#6d7d62; }
+    :root {
+      --ink: #2c3328;
+      --muted: #5e6758;
+      --line: #d9d2c3;
+      --paper: #f7f3ea;
+      --card: #fffdf8;
+      --accent: #6d7d62;
+      --accent-soft: #e7eee3;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Times New Roman", serif; }
-    main { max-width: 720px; margin: 0 auto; padding: 64px 24px 80px; }
-    .eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: 13px; color: var(--accent); font-family: system-ui, sans-serif; }
-    h1 { font-weight: 500; font-size: clamp(42px, 8vw, 72px); margin: 12px 0 8px; line-height: 1.05; }
-    .date { font-size: 22px; color: var(--muted); margin: 0 0 36px; }
-    .rule { height: 1px; background: var(--line); border: 0; margin: 28px 0; }
-    section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin: 16px 0; }
-    h2 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
-    p { margin: 0; line-height: 1.55; color: var(--muted); font-size: 18px; }
-    footer { margin-top: 36px; color: var(--muted); font-size: 15px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--card);
+      padding: 8px 12px;
+    }
+    .skip:focus { left: 12px; z-index: 2; }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    .eyebrow {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--accent);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+    }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(42px, 10vw, 72px);
+      margin: 12px 0 8px;
+      line-height: 1.05;
+    }
+    .lead {
+      font-size: 20px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .date {
+      font-size: 22px;
+      margin: 0 0 28px;
+    }
+    .rule {
+      height: 1px;
+      background: var(--line);
+      border: 0;
+      margin: 28px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+    .card-body { padding: 20px 22px 22px; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 500;
+    }
+    .card p, .note p { margin: 0; color: var(--muted); font-size: 18px; }
+    .place {
+      margin-top: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    figure { margin: 0; background: #ece6d8; }
+    figure img { width: 100%; }
+    figcaption, .credit {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 14px 12px;
+    }
+    .credit a { color: var(--muted); }
+    .note {
+      background: var(--accent-soft);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-top: 22px;
+    }
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 15px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    @media (min-width: 720px) {
+      main { padding-top: 64px; }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .split .card {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .split .card-body { flex: 1; }
+      .split figure img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center 28%;
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Vi gifter oss</div>
+  <a class="skip" href="#innhold">Hopp til innhold</a>
+  <main id="innhold">
+    <p class="eyebrow">Vi gifter oss</p>
     <h1>Sara og Andreas</h1>
+    <p class="lead">Kjære familie og venner — vi gleder oss til å feire dagen sammen med dere.</p>
     <p class="date">Lørdag 5. juni 2027</p>
     <hr class="rule">
-    <section>
-      <h2>Vielse</h2>
-      <p>Hvitsten kirke, kl. 12.00</p>
-    </section>
-    <section>
-      <h2>Fest</h2>
-      <p>Gælja i Son, lørdag kveld</p>
-    </section>
-    <footer>Mer informasjon kommer hit.</footer>
+
+    <div class="split">
+      <article class="card">
+        <figure>
+          <picture>
+            <source srcset="/img/hvitsten-kirke.webp" type="image/webp">
+            <img src="/img/hvitsten-kirke.jpg" width="768" height="992" alt="Hvitsten kirke i Vestby, en brun trekirke med høyt tårn.">
+          </picture>
+          <figcaption class="credit">
+            Hvitsten kirke.
+            Foto: Jan-Tore Egge,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+            via <a href="https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg">Wikimedia Commons</a>.
+            Bildet er komprimert.
+          </figcaption>
+        </figure>
+        <div class="card-body">
+          <h2>Vielse</h2>
+          <p>Vielse i Hvitsten kirke kl. 12.00.</p>
+          <p class="place">Hvitsten, Vestby</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure>
+          <picture>
+            <source srcset="/img/son-sonsbukta.webp" type="image/webp">
+            <img src="/img/son-sonsbukta.jpg" width="1600" height="1067" alt="Son sett over Sonsbukta, med havn, trehus og båter.">
+          </picture>
+          <figcaption class="credit">
+            Son og Sonsbukta. Festen er på Gælja i Son.
+            Foto: Espen Franck-Nielsen,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+            via <a href="https://commons.wikimedia.org/wiki/File:Son_sommer_13_laksa.jpg">Wikimedia Commons</a>.
+            Bildet er skalert og komprimert.
+          </figcaption>
+        </figure>
+        <div class="card-body">
+          <h2>Fest</h2>
+          <p>Etter vielsen fortsetter vi festen på Gælja i Son.</p>
+          <p class="place">Gælja, Son</p>
+        </div>
+      </article>
+    </div>
+
+    <aside class="note">
+      <p>Mer informasjon om program, transport og overnatting kommer etter hvert.</p>
+    </aside>
+
+    <footer>
+      <p>Sara og Andreas · saraogandreas.no</p>
+    </footer>
   </main>
 </body>
 </html>
