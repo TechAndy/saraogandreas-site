@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90" fill="none" stroke="#3F3330" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Håndtegnet skisse av en veteranbil">
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="14" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+  <g stroke-width="1.5">
+    <path d="M30 52c6-18 22-28 48-30h34c20 2 34 12 44 28"/>
+    <path d="M16 54c8-2 20-2 34 0h108c10 0 18 4 22 10v8H12v-8c0-6 2-8 4-10Z"/>
+    <path d="M68 24c4-10 14-14 28-14h18c10 0 18 6 20 14"/>
+    <path d="M74 26h22v18H64c2-8 6-14 10-18Z"/>
+    <path d="M100 26h24c6 2 10 8 12 18h-36Z"/>
+    <circle cx="52" cy="70" r="12"/>
+    <circle cx="148" cy="70" r="12"/>
+    <circle cx="52" cy="70" r="4.5"/>
+    <circle cx="148" cy="70" r="4.5"/>
+    <path d="M20 58h14"/>
+    <path d="M164 50c8 0 14 4 16 10"/>
+    <path d="M168 42c6-2 12 0 16 6"/>
+  </g>
+  <g stroke-width="0.7" opacity="0.88">
+    <path d="M36 58h120"/>
+    <path d="M78 32h14"/>
+    <path d="M106 32h18"/>
+    <path d="M42 70h20M138 70h20"/>
+    <path d="M40 48c10-8 24-12 40-12"/>
+    <path d="M48 70c2 4 6 6 10 6"/>
+    <path d="M144 70c2 4 6 6 10 6"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" fill="none" stroke="#3F3330" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Håndtegnet skisse av et sjøskjell">
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="10" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+  <g stroke-width="1.4">
+    <path d="M70 18c28 8 48 36 46 68-2 28-22 50-46 56-24-6-44-28-46-56-2-32 18-60 46-68Z"/>
+    <path d="M70 28c0 28-2 56 0 104"/>
+    <path d="M70 36c-16 10-28 28-30 52"/>
+    <path d="M70 36c16 10 28 28 30 52"/>
+    <path d="M70 48c-22 8-34 28-34 50"/>
+    <path d="M70 48c22 8 34 28 34 50"/>
+    <path d="M48 132c8 6 14 10 22 12 8-2 14-6 22-12"/>
+  </g>
+  <g stroke-width="0.6" opacity="0.75">
+    <path d="M58 40c-8 16-12 36-10 58"/>
+    <path d="M82 40c8 16 12 36 10 58"/>
+    <path d="M46 56c-6 14-8 30-6 46"/>
+    <path d="M94 56c6 14 8 30 6 46"/>
+    <path d="M64 70c2 16 2 32 0 48"/>
+    <path d="M76 70c-2 16-2 32 0 48"/>
+  </g>
+  </g>
+</svg>

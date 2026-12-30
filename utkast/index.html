@@ -7,11 +7,12 @@
   <meta name="description" content="Utkast til gjestesiden for Sara og Andreas. Vielse i Hvitsten kirke kl. 12.00, deretter feiring på Gælja i Son.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#fbf7f2">
+  <meta name="theme-color" content="#f7f0ea">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/cormorant-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/hvitsten-hero-780.webp" as="image" type="image/webp" media="(max-width: 800px)">
   <link rel="preload" href="/img/hvitsten-hero-1200.webp" as="image" type="image/webp" media="(min-width: 801px)">
   <link rel="stylesheet" href="/utkast/styles.css">
@@ -19,30 +20,22 @@
 <body>
   <a class="skip" href="#hjem">Hopp til innhold</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#hjem">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="34" r="22" fill="none" stroke="#6e3f45" stroke-width="1"/>
-          <path d="M16 40c6-14 12-18 16-18s10 4 16 18" fill="none" stroke="#b99f7a" stroke-width="1"/>
-          <text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" fill="#6e3f45">S&amp;A</text>
-        </svg>
-        <span>S &amp; A</span>
-      </a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Meny</button>
-      <nav class="menu" id="menu" aria-label="Hovedmeny">
-        <a href="#hjem">Hjem</a>
-        <a href="#program">Program</a>
-        <a href="#dresscode">Dresscode</a>
-        <a href="#overnatting">Overnatting</a>
-        <a href="#transport">Transport</a>
-        <a href="#gaveonsker">Gaveønsker</a>
-      </nav>
-    </div>
+  <header class="site-header" id="hjem">
+    <a class="crest" href="#hjem" aria-label="Sara og Andreas">
+      <img src="/utkast/art/crest.svg" alt="" width="72" height="88">
+    </a>
+    <nav class="menu" aria-label="Hovedmeny">
+      <a href="#hjem">Hjem</a>
+      <a href="#program">Program</a>
+      <a href="#dresscode">Dresscode</a>
+      <a href="#overnatting">Overnatting</a>
+      <a href="#transport">Transport</a>
+      <a href="#gaveonsker">Gaveønsker</a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero" id="hjem" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <picture>
         <source
           type="image/webp"
@@ -59,196 +52,224 @@
       </picture>
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <div class="hero-card">
-          <p class="kicker">Velkommen til bryllupet til</p>
-          <h1 id="hero-title">Sara &amp; Andreas</h1>
-          <p class="hero-meta">Lørdag 5. juni 2027 · Hvitsten &amp; Son</p>
-        </div>
+        <p class="hero-kicker">Velkommen til bryllupet til</p>
+        <h1 id="hero-title"><span>Sara</span> <span class="amp">&amp;</span> <span>Andreas</span></h1>
+        <p class="hero-meta">Lørdag 5. juni 2027 · Hvitsten og Son</p>
       </div>
       <p class="credit">Foto: Espen Franck-Nielsen, <a href="https://commons.wikimedia.org/wiki/File:2012hvitstenkpl.jpg">Hvitsten kirke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret og gjengitt i svart-hvitt.</p>
     </section>
 
-    <div class="lace" aria-hidden="true"></div>
-
-    <section class="band ivory reveal" aria-labelledby="welcome-title">
-      <div class="wrap">
-        <div class="ornament" aria-hidden="true">
-          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
-          <img src="/utkast/art/peon.svg" alt="" width="42" height="42">
-          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
-        </div>
-        <div class="section-head">
-          <span class="script">Velkommen</span>
-          <h2 id="welcome-title">Til vårt bryllup</h2>
-          <p class="lede">Vielse i Hvitsten kirke kl. 12.00. Fest på Gælja i Son.</p>
-        </div>
-        <div class="portrait">
-          <div class="portrait-arch">Bilde av oss kommer</div>
-        </div>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">En ny <em>begynnelse</em></h2>
+      <p class="narrow">[utkast] Vi gleder oss til å feire dagen sammen med dere. Vielse i Hvitsten kirke kl. 12.00, og feiring på Gælja i Son.</p>
+      <div class="accent-row">
+        <img src="/utkast/art/ringer.svg" alt="" width="72" height="54">
+        <img src="/utkast/art/duer.svg" alt="" width="110" height="62">
+        <img src="/utkast/art/peon.svg" alt="" width="64" height="70">
       </div>
     </section>
 
-    <section class="countdown-band reveal" aria-labelledby="countdown-title">
-      <p class="script">Nedtelling</p>
-      <h2 id="countdown-title">Nedtelling til vårt for alltid</h2>
-      <div class="countdown" aria-live="polite">
-        <div><strong id="cd-days">0</strong><span>Dager</span></div>
-        <div><strong id="cd-hours">0</strong><span>Timer</span></div>
-        <div><strong id="cd-minutes">0</strong><span>Min</span></div>
-        <div><strong id="cd-seconds">0</strong><span>Sek</span></div>
-      </div>
-    </section>
-
-    <section class="band blush reveal" id="program" aria-labelledby="program-title">
-      <div class="wrap">
-        <div class="ornament" aria-hidden="true">
-          <img src="/utkast/art/ringer.svg" alt="" width="46" height="36">
-          <img src="/utkast/art/sloyfe.svg" alt="" width="54" height="34">
-          <img src="/utkast/art/konvolutt.svg" alt="" width="42" height="36">
+    <section class="stationery" aria-labelledby="invite-title">
+      <h2 id="invite-title" class="visually-hidden">Invitasjon</h2>
+      <div class="envelope-stage">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="invite-card">
+            <p class="card-date">5. juni 2027</p>
+            <p>Hvitsten kirke<br>Gælja i Son</p>
+          </div>
+          <div class="envelope-pocket"></div>
+          <p class="envelope-mono">S&amp;A</p>
         </div>
-        <div class="section-head">
-          <span class="script">Program</span>
-          <h2 id="program-title">Dagen</h2>
-          <p class="lede">Foreløpig – tider kommer</p>
-        </div>
-        <ol class="timeline">
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/kirke.svg" alt="Gravert linjetegning av Hvitsten kirke" width="440" height="560">
-            </div>
-            <div class="event-copy">
-              <p class="when">12.00</p>
-              <h3>Vielse i Hvitsten kirke</h3>
-              <p>Lørdag 5. juni 2027</p>
-            </div>
-          </li>
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/gaelja.svg" alt="Gravert linjetegning av Gælja i Son" width="560" height="380">
-            </div>
-            <div class="event-copy">
-              <p class="when">[tid fylles inn]</p>
-              <h3>Feiring på Gælja i Son</h3>
-              <p>Tidspunkt kommer.</p>
-            </div>
-          </li>
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/bord.svg" alt="Gravert linjetegning av et dekket bord" width="300" height="230">
-            </div>
-            <div class="event-copy">
-              <p class="when">[tid fylles inn]</p>
-              <h3>Middag</h3>
-              <p>Foreløpig – tider kommer</p>
-            </div>
-          </li>
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/skaal.svg" alt="Gravert linjetegning av to champagneglass" width="260" height="250">
-            </div>
-            <div class="event-copy">
-              <p class="when">[tid fylles inn]</p>
-              <h3>Taler og skål</h3>
-              <p>Foreløpig – tider kommer</p>
-            </div>
-          </li>
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/kake.svg" alt="Gravert linjetegning av en bryllupskake" width="240" height="270">
-            </div>
-            <div class="event-copy">
-              <p class="when">[tid fylles inn]</p>
-              <h3>Kake</h3>
-              <p>Foreløpig – tider kommer</p>
-            </div>
-          </li>
-          <li class="event">
-            <div class="event-art">
-              <img src="/utkast/art/dans.svg" alt="Gravert linjetegning av et dansende par" width="280" height="300">
-            </div>
-            <div class="event-copy">
-              <p class="when">[tid fylles inn]</p>
-              <h3>Første dans og fest</h3>
-              <p>Foreløpig – tider kommer</p>
-            </div>
-          </li>
-        </ol>
-        <figure class="photo-block">
-          <picture>
-            <source srcset="/img/hvitsten-kirke.webp" type="image/webp">
-            <img src="/img/hvitsten-kirke.jpg" alt="Hvitsten kirke." width="768" height="992">
-          </picture>
-          <figcaption class="place-credit">Foto: Jan-Tore Egge, <a href="https://commons.wikimedia.org/wiki/File:Hvitsten_kirke.jpg">Hvitsten kirke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret og gjengitt i svart-hvitt.</figcaption>
+        <figure class="print">
+          <div class="photo-slot">Bilde av oss kommer</div>
         </figure>
       </div>
+      <a class="btn" href="#program">Se programmet</a>
     </section>
 
-    <section class="band ivory reveal" id="dresscode" aria-labelledby="dresscode-title">
-      <div class="wrap">
-        <div class="ornament" aria-hidden="true">
-          <img src="/utkast/art/sloyfe.svg" alt="" width="54" height="34">
+    <section class="countdown-band" aria-labelledby="countdown-title">
+      <picture>
+        <source srcset="/img/son-sonsbukta.webp" type="image/webp">
+        <img src="/img/son-sonsbukta.jpg" alt="" width="1600" height="900">
+      </picture>
+      <div class="countdown-wash"></div>
+      <div class="countdown-copy">
+        <p class="eyebrow">Til vi sier «ja»</p>
+        <h2 id="countdown-title">Nedtelling til vårt for alltid</h2>
+        <div class="countdown" aria-live="polite">
+          <div><strong id="cd-days">0</strong><span>Dager</span></div>
+          <i>:</i>
+          <div><strong id="cd-hours">0</strong><span>Timer</span></div>
+          <i>:</i>
+          <div><strong id="cd-minutes">0</strong><span>Min</span></div>
+          <i>:</i>
+          <div><strong id="cd-seconds">0</strong><span>Sek</span></div>
         </div>
-        <div class="section-head">
-          <span class="script">Antrekk</span>
-          <h2 id="dresscode-title">Dresscode</h2>
-          <p class="lede">Kommer snart. [fylles inn]</p>
+      </div>
+      <p class="credit credit-dark">Foto: Espen Franck-Nielsen, <a href="https://commons.wikimedia.org/wiki/File:Son_sommer_13_laksa.jpg">Son sett fra Laksa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Beskåret og gjengitt i svart-hvitt.</p>
+    </section>
+
+    <section class="story" aria-labelledby="story-title">
+      <div class="story-copy">
+        <h2 id="story-title">Vår <em>historie</em></h2>
+        <p>[utkast] Mer om oss kommer. Her blir det noen få linjer om Sara og Andreas.</p>
+      </div>
+      <div class="photo-slot photo-slot-lg">Bilde av oss kommer</div>
+    </section>
+
+    <section class="program" id="program" aria-labelledby="program-title">
+      <h2 id="program-title">Program</h2>
+      <p class="narrow">Foreløpig – tider kommer</p>
+      <ol class="timeline">
+        <li class="event">
+          <img src="/utkast/art/kirke.svg" alt="Håndtegnet skisse av Hvitsten kirke" width="150" height="180">
+          <div class="event-copy">
+            <p class="when">12.00</p>
+            <h3>Vielse</h3>
+            <p>Hvitsten kirke. Lørdag 5. juni 2027.</p>
+          </div>
+        </li>
+        <li class="event">
+          <img src="/utkast/art/gaelja.svg" alt="Håndtegnet skisse av Gælja i Son" width="190" height="125">
+          <div class="event-copy">
+            <p class="when">[tid fylles inn]</p>
+            <h3>Feiring</h3>
+            <p>Gælja i Son. Tidspunkt kommer.</p>
+          </div>
+        </li>
+        <li class="event">
+          <img src="/utkast/art/bord.svg" alt="Håndtegnet skisse av en kuvert" width="140" height="105">
+          <div class="event-copy">
+            <p class="when">[tid fylles inn]</p>
+            <h3>Middag</h3>
+            <p>Foreløpig – tider kommer</p>
+          </div>
+        </li>
+        <li class="event">
+          <img src="/utkast/art/skaal.svg" alt="Håndtegnet skisse av champagneglass med sløyfe" width="120" height="112">
+          <div class="event-copy">
+            <p class="when">[tid fylles inn]</p>
+            <h3>Taler og skål</h3>
+            <p>Foreløpig – tider kommer</p>
+          </div>
+        </li>
+        <li class="event">
+          <img src="/utkast/art/kake.svg" alt="Håndtegnet skisse av en bryllupskake" width="110" height="126">
+          <div class="event-copy">
+            <p class="when">[tid fylles inn]</p>
+            <h3>Kake</h3>
+            <p>Foreløpig – tider kommer</p>
+          </div>
+        </li>
+        <li class="event">
+          <img src="/utkast/art/dans.svg" alt="Håndtegnet skisse av et dansende par" width="120" height="128">
+          <div class="event-copy">
+            <p class="when">[tid fylles inn]</p>
+            <h3>Første dans og fest</h3>
+            <p>Foreløpig – tider kommer</p>
+          </div>
+        </li>
+      </ol>
+      <img class="accent" src="/utkast/art/taarn.svg" alt="" width="92" height="98">
+    </section>
+
+    <section class="dress" id="dresscode" aria-labelledby="dresscode-title">
+      <h2 id="dresscode-title">Dresscode</h2>
+      <p class="narrow">Kommer snart. [fylles inn]</p>
+      <div class="swatches" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="swatch-label">Farger: [fylles inn]</p>
+      <img class="accent" src="/utkast/art/sloyfe.svg" alt="" width="88" height="52">
+    </section>
+
+    <section class="stay" id="overnatting" aria-labelledby="stay-title">
+      <div class="panel">
+        <h2 id="stay-title">Overnatting</h2>
+        <p class="narrow">Mer informasjon om overnatting kommer. [fylles inn]</p>
+        <div class="stay-cols">
+          <div>
+            <h3>Son Spa</h3>
+            <p>Rabattkode SARAOGANDREAS</p>
+            <p class="note">Til oss: Bekreft ordlyden for Son Spa og rabattkoden før invitasjonene sendes.</p>
+          </div>
+          <div>
+            <h3>Andre steder</h3>
+            <p>[fylles inn]</p>
+          </div>
         </div>
-        <div class="swatches" aria-hidden="true">
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-        </div>
-        <p class="swatch-label">Farger: [fylles inn]</p>
       </div>
     </section>
 
-    <section class="band sea reveal" id="overnatting" aria-labelledby="stay-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="script">Hvile</span>
-          <h2 id="stay-title">Overnatting</h2>
-          <p class="lede">Mer informasjon om overnatting kommer. [fylles inn]</p>
+    <section class="transport" id="transport" aria-labelledby="transport-title">
+      <h2 id="transport-title">Transport</h2>
+      <p class="narrow">Vi jobber med transport fra kirken til Son – mer info kommer.</p>
+      <div class="ride">
+        <img src="/utkast/art/buss.svg" alt="Håndtegnet skisse av en buss" width="150" height="68">
+        <div>
+          <h3>Fra kirken til Son</h3>
+          <p>Mer info kommer. [fylles inn]</p>
         </div>
-        <p class="lede"><strong>Son Spa – rabattkode SARAOGANDREAS</strong></p>
-        <p class="note">Til oss: Bekreft ordlyden for Son Spa og rabattkoden før invitasjonene sendes.</p>
       </div>
-    </section>
-
-    <section class="band ivory reveal" id="transport" aria-labelledby="transport-title">
-      <div class="wrap">
-        <div class="ornament" aria-hidden="true">
-          <img src="/utkast/art/bolger.svg" alt="" width="80" height="28">
-        </div>
-        <div class="section-head">
-          <span class="script">Veien</span>
-          <h2 id="transport-title">Transport</h2>
-          <p class="lede">Vi jobber med transport fra kirken til Son – mer info kommer.</p>
+      <div class="ride">
+        <img src="/utkast/art/bil.svg" alt="Håndtegnet skisse av en veteranbil" width="140" height="62">
+        <div>
+          <h3>Egen transport</h3>
+          <p>[fylles inn]</p>
         </div>
       </div>
     </section>
 
-    <section class="band blush reveal" id="gaveonsker" aria-labelledby="gift-title">
-      <div class="wrap">
-        <div class="ornament" aria-hidden="true">
-          <img src="/utkast/art/peon.svg" alt="" width="42" height="42">
-          <img src="/utkast/art/ringer.svg" alt="" width="46" height="36">
+    <section class="gifts" id="gaveonsker" aria-labelledby="gift-title">
+      <h2 id="gift-title">Gaveønsker</h2>
+      <p class="narrow">Kommer snart. [fylles inn]</p>
+      <div class="gift-cols">
+        <div>
+          <h3>Ønskeliste</h3>
+          <p>[fylles inn]</p>
         </div>
-        <div class="section-head">
-          <span class="script">Gaver</span>
-          <h2 id="gift-title">Gaveønsker</h2>
-          <p class="lede">Kommer snart. [fylles inn]</p>
+        <div>
+          <h3>En hilsen</h3>
+          <p>[fylles inn]</p>
         </div>
+      </div>
+      <img class="shell" src="/utkast/art/skjell.svg" alt="" width="92" height="106">
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro">
+        <p class="eyebrow dark">FAQ</p>
+        <h2 id="faq-title">Godt å <em>vite</em></h2>
+        <p>[utkast] Svarene fylles inn etter hvert.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Når er vielsen?</summary>
+          <p>Vielse i Hvitsten kirke kl. 12.00, lørdag 5. juni 2027.</p>
+        </details>
+        <details>
+          <summary>Hvor er festen?</summary>
+          <p>Feiring på Gælja i Son. Tidspunkt kommer. [tid fylles inn]</p>
+        </details>
+        <details>
+          <summary>Hva skal vi ha på oss?</summary>
+          <p>Dresscode kommer snart. [fylles inn]</p>
+        </details>
+        <details>
+          <summary>Hvordan kommer vi oss dit?</summary>
+          <p>Vi jobber med transport fra kirken til Son – mer info kommer.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <div class="lace" aria-hidden="true"></div>
   <footer class="site-footer">
+    <img src="/utkast/art/crest.svg" alt="" width="64" height="78">
+    <p>Sara &amp; Andreas</p>
+    <p>Lørdag 5. juni 2027 · Hvitsten og Son</p>
     <p class="draft-mark">Utkast</p>
-    <p class="script">Sara &amp; Andreas</p>
-    <p>Lørdag 5. juni 2027 · Hvitsten &amp; Son</p>
-    <p>Mer informasjon kommer.</p>
+    <a class="to-top" href="#hjem">Til toppen</a>
   </footer>
 
   <script src="/utkast/app.js"></script>
