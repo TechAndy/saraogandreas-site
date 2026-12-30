@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" fill="none" stroke="#3F3330" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Håndtegnet skisse av en buss">
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+  <g stroke-width="1.5">
+    <path d="M22 34c6-12 24-18 70-18h78c28 0 46 8 52 22 4 8 4 18 2 28H16c-2-12 0-22 6-32Z"/>
+    <path d="M28 38h28v24H24c0-10 1-18 4-24Z"/>
+    <path d="M64 38h28v24H64Z"/>
+    <path d="M100 38h28v24h-28Z"/>
+    <path d="M136 38h28v24h-28Z"/>
+    <path d="M172 38h32c8 2 14 10 16 24h-48Z"/>
+    <path d="M16 70h210"/>
+    <path d="M18 52h-8"/>
+    <path d="M214 58h10"/>
+    <circle cx="62" cy="78" r="12"/>
+    <circle cx="176" cy="78" r="12"/>
+    <circle cx="62" cy="78" r="4.5"/>
+    <circle cx="176" cy="78" r="4.5"/>
+    <path d="M200 34c6 2 10 6 12 12"/>
+  </g>
+  <g stroke-width="0.7" opacity="0.9">
+    <path d="M34 46h16M70 46h16M106 46h16M142 46h16M180 46h22"/>
+    <path d="M32 54h20M70 54h16M106 54h16M142 54h16M180 54h24"/>
+    <path d="M26 64h180"/>
+    <path d="M52 78h20M166 78h20"/>
+    <path d="M48 28c30-4 80-4 130 2"/>
+    <path d="M50 78c2 4 6 7 12 7"/>
+    <path d="M164 78c2 4 6 7 12 7"/>
+  </g>
+  </g>
+</svg>

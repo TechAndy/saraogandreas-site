@@ -1,33 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none" stroke="#6e3f45" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gravert linjetegning av en bryllupskake">
-  <g stroke-width="1.15">
-    <path d="M72 206h96v18H72Z"/>
-    <path d="M64 206c0-8 34-14 56-14s56 6 56 14"/>
-    <path d="M84 158h72v48H84Z"/>
-    <path d="M78 158c0-8 28-14 42-14s42 6 42 14"/>
-    <path d="M96 116h48v42H96Z"/>
-    <path d="M92 116c0-7 18-12 28-12s28 5 28 12"/>
-    <path d="M108 82h24v34h-24Z"/>
-    <path d="M104 82c0-6 12-10 16-10s16 4 16 10"/>
-    <path d="M120 64c-8-10-3-20 5-24 6 8 3 16-5 24Z"/>
-    <path d="M120 64c8-10 3-20-5-24-6 8-3 16 5 24Z"/>
-    <circle cx="120" cy="60" r="3"/>
-    <path d="M100 128c8 4 16 4 24 0s16-4 20 0"/>
-    <path d="M88 172c10 5 20 5 30 0s20-5 30 0"/>
-    <path d="M76 198c12 5 24 5 36 0s24-5 36 0 16 4 24 0"/>
-    <path d="M56 224h128"/>
-    <path d="M68 224v12h104v-12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 170" fill="none" stroke="#3F3330" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Håndtegnet skisse av en bryllupskake">
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+  <g stroke-width="1.45">
+    <path d="M74 24c-8-10-2-18 6-20 6 8 2 16-6 20Z"/>
+    <path d="M74 24c8-10 2-18-6-20-6 8-2 16 6 20Z"/>
+    <path d="M60 42c2-2 28-2 30 2v22c-8 2-22 2-30 0Z"/>
+    <path d="M56 42c2-8 12-12 20-12s18 4 20 12"/>
+    <path d="M46 66c2-2 56-2 60 2v28c-16 4-44 4-60 0Z"/>
+    <path d="M42 66c2-8 18-14 34-14s32 6 34 14"/>
+    <path d="M30 96c4-2 86-2 92 2v32c-24 4-68 4-92 0Z"/>
+    <path d="M26 96c2-10 24-16 50-16s48 6 50 16"/>
+    <path d="M22 136c30 4 78 4 108 0"/>
+    <path d="M32 136c0 8 1 14 0 18h86c1-4 0-10 0-18"/>
+    <path d="M52 78c10 6 20 6 30 0 8-4 16-2 22 2"/>
+    <path d="M38 112c14 6 30 6 44 0 12-4 26-2 36 2"/>
   </g>
-  <g stroke-width="0.5" opacity="0.82">
-    <path d="M112 90h16M112 100h16M112 110h16"/>
-    <path d="M100 126h40M100 138h40M100 150h40"/>
-    <path d="M88 168h64M88 180h64M88 192h64"/>
-    <path d="M76 212h88M76 220h88"/>
-    <path d="M114 56c3 4 7 4 10 0"/>
-    <path d="M104 122c5 2 10 2 14 0"/>
-    <path d="M92 166c6 2 12 2 18 0"/>
+  <g stroke-width="0.7" opacity="0.88">
+    <path d="M64 50c8 2 16 2 22 0"/>
+    <path d="M64 58c8 2 16 2 22 0"/>
+    <path d="M52 76c16 2 32 2 46 0"/>
+    <path d="M52 86c16 2 32 2 46 0"/>
+    <path d="M38 106c24 2 50 2 74 0"/>
+    <path d="M38 116c24 2 50 2 74 0"/>
+    <path d="M38 126c24 2 50 2 74 0"/>
+    <path d="M40 142c24 2 48 2 70 0"/>
+    <path d="M70 16c2 4 6 4 10 0"/>
+    <path d="M58 100c4 8 4 16 0 24"/>
+    <path d="M96 102c-2 8-2 16 2 24"/>
   </g>
-  <g stroke-width="0.42" opacity="0.5">
-    <path d="M148 120v36M152 120v36"/>
-    <path d="M150 162v42M154 162v42"/>
   </g>
 </svg>
