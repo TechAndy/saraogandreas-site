@@ -62,4 +62,20 @@
       if (panel) panel.hidden = open;
     });
   });
+
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var code = button.getAttribute("data-copy") || "";
+      var status = document.getElementById("spa-kopi");
+      function done(ok) {
+        button.textContent = ok ? "Kopiert" : "Kopier koden";
+        if (status) status.textContent = ok ? "Koden er kopiert." : "Koden kunne ikke kopieres.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }).catch(function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+  });
 })();
