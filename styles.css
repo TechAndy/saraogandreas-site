@@ -502,6 +502,24 @@ button:focus-visible {
 .quiet img { width: 84px; margin: 16px auto 0; }
 .quiet p { margin: 12px auto 0; max-width: 26rem; color: var(--body); }
 .band-soft { background: #e7e4ea; }
+.photographer { padding-top: 8px; padding-bottom: 36px; }
+.photographer img { width: 72px; }
+.photographer-name {
+  margin-top: 10px;
+  color: var(--heading);
+  font-size: 1.35rem;
+}
+.photographer-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+.photographer-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 footer {
   background: var(--powder-soft);
