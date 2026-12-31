@@ -186,10 +186,56 @@
       </div>
     </section>
 
-    <section class="quiet" id="transport" aria-labelledby="transport-tittel">
-      <h2 id="transport-tittel">Transport</h2>
-      <img src="/img/ink/bil.webp" alt="" width="359" height="216">
-      <p>Mer informasjon kommer.</p>
+    <section class="bus" id="transport" aria-labelledby="transport-tittel">
+      <div class="bus-panel">
+        <h2 id="transport-tittel">Buss til bryllupet</h2>
+        <img src="/img/ink/bil.webp" alt="" width="359" height="216">
+        <p>Vi setter opp buss fra Oslo sentrum, Ski, Ås og Vestby til Hvitsten kirke og videre til Gælja i Son. Bussen kjører tilbake fra Son kl. 02.00 til de samme stedene.</p>
+        <p>Tur-retur koster 400 kr per person.</p>
+        <p>Hentetider kommer.</p>
+        <p>Betal med Vipps til Andreas (416 00 048), merk betalingen «Buss + navn».</p>
+
+        <form class="bus-form" id="buss-skjema" novalidate>
+          <div class="field">
+            <label for="buss-navn">Navn</label>
+            <input id="buss-navn" name="navn" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="buss-mobil">Mobilnummer</label>
+            <input id="buss-mobil" name="mobil" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="field">
+            <label for="buss-antall">Antall plasser</label>
+            <select id="buss-antall" name="antall" required>
+              <option value="">Velg antall</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Påstigning</legend>
+            <label class="choice"><input type="radio" name="pastigning" value="Oslo sentrum" required> Oslo sentrum</label>
+            <label class="choice"><input type="radio" name="pastigning" value="Ski"> Ski</label>
+            <label class="choice"><input type="radio" name="pastigning" value="Ås"> Ås</label>
+            <label class="choice"><input type="radio" name="pastigning" value="Vestby"> Vestby</label>
+          </fieldset>
+          <div class="field">
+            <label for="buss-kommentar">Kommentar</label>
+            <textarea id="buss-kommentar" name="kommentar" rows="3"></textarea>
+          </div>
+          <p class="form-error" id="buss-feil" role="alert" hidden></p>
+          <button class="button" type="submit" id="buss-send">Meld på</button>
+        </form>
+
+        <div class="bus-thanks" id="buss-takk" hidden>
+          <p>Takk! Du er påmeldt bussen. Husk Vipps 400 kr per person til Andreas (416 00 048), merk «Buss + navn».</p>
+          <p id="buss-sum"></p>
+        </div>
+
+        <p class="bus-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfLB_mG_DGU-R1g3kpXZS5_8RnEZyhMHmQc7zsmLjN8avSptg/viewform">Fungerer ikke skjemaet? Åpne det her</a></p>
+      </div>
     </section>
 
     <section class="quiet band-soft" id="gaveonsker" aria-labelledby="gaver-tittel">
