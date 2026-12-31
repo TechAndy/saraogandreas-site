@@ -78,4 +78,80 @@
       }
     });
   });
+
+  var busForm = document.getElementById("buss-skjema");
+  if (busForm) {
+    var busButton = document.getElementById("buss-send");
+    var busError = document.getElementById("buss-feil");
+    var busThanks = document.getElementById("buss-takk");
+    var busSum = document.getElementById("buss-sum");
+    var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfLB_mG_DGU-R1g3kpXZS5_8RnEZyhMHmQc7zsmLjN8avSptg/formResponse";
+
+    function showBusError(message) {
+      busError.hidden = false;
+      busError.textContent = message;
+    }
+
+    busForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      busError.hidden = true;
+      busError.textContent = "";
+
+      var navn = busForm.navn.value.trim();
+      var mobil = busForm.mobil.value.trim();
+      var antall = busForm.antall.value;
+      var pastigning = busForm.pastigning.value;
+      var kommentar = busForm.kommentar.value.trim();
+      var digits = mobil.replace(/\D/g, "");
+
+      if (!navn) {
+        showBusError("Skriv inn navn.");
+        busForm.navn.focus();
+        return;
+      }
+      if (!mobil || digits.length < 8) {
+        showBusError("Skriv inn et mobilnummer.");
+        busForm.mobil.focus();
+        return;
+      }
+      if (antall !== "1" && antall !== "2" && antall !== "3" && antall !== "4") {
+        showBusError("Velg antall plasser.");
+        busForm.antall.focus();
+        return;
+      }
+      if (!pastigning) {
+        showBusError("Velg påstigning.");
+        var firstStop = busForm.querySelector('input[name="pastigning"]');
+        if (firstStop) firstStop.focus();
+        return;
+      }
+
+      var body = new URLSearchParams();
+      body.set("entry.1329925100", navn);
+      body.set("entry.2073303775", mobil);
+      body.set("entry.1449011249", antall);
+      body.set("entry.708936798", pastigning);
+      body.set("entry.604749537", kommentar);
+
+      busButton.disabled = true;
+      busButton.textContent = "Sender …";
+
+      fetch(formUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
+      }).then(function () {
+        busForm.hidden = true;
+        busThanks.hidden = false;
+        busSum.textContent = "Totalt for " + antall + (antall === "1" ? " plass" : " plasser") + ": " + (400 * Number(antall)) + " kr.";
+        busThanks.setAttribute("tabindex", "-1");
+        busThanks.focus();
+      }).catch(function () {
+        busButton.disabled = false;
+        busButton.textContent = "Meld på";
+        showBusError("Påmeldingen ble ikke sendt. Prøv igjen, eller åpne skjemaet.");
+      });
+    });
+  }
 })();

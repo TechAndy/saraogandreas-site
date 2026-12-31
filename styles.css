@@ -490,6 +490,76 @@ button:focus-visible {
 }
 .more p { margin: 0; }
 
+.bus {
+  background: var(--powder);
+  padding: 56px 16px 48px;
+  text-align: center;
+}
+.bus-panel {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--ivory);
+  padding: 36px 18px 28px;
+}
+.bus h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+.bus img { width: 148px; margin: 16px auto 0; }
+.bus-panel > p {
+  margin: 12px auto 0;
+  max-width: 32rem;
+  color: var(--body);
+}
+.bus-form {
+  margin: 22px auto 0;
+  max-width: 26rem;
+  text-align: left;
+}
+.field { margin-top: 14px; }
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--heading);
+  font-size: 1.05rem;
+}
+.field input[type="text"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(85, 80, 76, 0.35);
+  background: var(--paper);
+  color: var(--heading);
+  font: inherit;
+}
+.field textarea { resize: vertical; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+}
+.choice input { width: 1.05rem; height: 1.05rem; accent-color: var(--heading); }
+.form-error {
+  margin: 12px 0 0;
+  color: #7a3e3a;
+  font-size: 1rem;
+}
+.bus-form .button { width: 100%; margin-top: 16px; }
+.bus-form .button:disabled { opacity: 0.6; cursor: wait; }
+.bus-thanks {
+  margin: 22px auto 0;
+  max-width: 32rem;
+}
+.bus-thanks p { margin: 10px 0 0; color: var(--heading); }
+.bus-fallback { margin-top: 16px; font-size: 1rem; }
+.bus-fallback a { text-decoration: underline; text-underline-offset: 3px; }
+
 .quiet {
   padding: 52px 20px;
   text-align: center;
@@ -577,6 +647,9 @@ footer a { color: inherit; }
   .event h3 { font-size: 1.7rem; }
   .stay { padding: 72px 32px; }
   .stay-panel { padding: 48px 36px 36px; }
+  .bus { padding: 72px 32px; }
+  .bus-panel { padding: 48px 36px 36px; }
+  .bus img { width: 180px; }
   .cards { gap: 22px; }
   .card { padding: 24px 18px 20px; }
   .card img { width: 92px; }
